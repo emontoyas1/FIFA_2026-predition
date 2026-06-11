@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(.venv/Scripts/python.exe --version)",
+      "Read(//c/Users/monto/.kaggle/**)",
+      "Bash(curl -sI -o /dev/null -w \"martj42: %{http_code}\\\\n\" -L https://raw.githubusercontent.com/martj42/international_results/master/results.csv)",
+      "Bash(curl -sI -o /dev/null -w \"wikipedia: %{http_code}\\\\n\" -L \"https://en.wikipedia.org/wiki/2026_FIFA_World_Cup\")",
+      "Bash(curl -sL -o data/raw/results.csv https://raw.githubusercontent.com/martj42/international_results/master/results.csv)",
+      "Bash(.venv/Scripts/python.exe -m pip install -r requirements.txt -q)",
+      "Bash(awk -F, '$1 >= \"2026-06-11\" && $6 == \"FIFA World Cup\"' data/raw/results.csv)",
+      "Bash(awk -F, '$1 >= \"2026-06-11\" && $6 == \"FIFA World Cup\" {print $2}' data/raw/results.csv)",
+      "Bash(awk -F, '$1 >= \"2026-06-11\" && $6 == \"FIFA World Cup\" {print $2; print $3}' data/raw/results.csv)",
+      "Bash(curl -sL -A \"Mozilla/5.0 \\(Windows NT 10.0; Win64; x64\\)\" -o data/raw/wiki_wc2026.html \"https://en.wikipedia.org/wiki/2026_FIFA_World_Cup\")",
+      "Bash(curl -sL -A \"Mozilla/5.0\" -o data/raw/eloratings_world.tsv \"https://www.eloratings.net/World.tsv\")",
+      "Bash(curl -sL -A \"Mozilla/5.0\" -o data/raw/eloratings_teams.tsv \"https://www.eloratings.net/en.teams.tsv\")",
+      "Bash(curl -sL -A \"Mozilla/5.0 \\(Windows NT 10.0; Win64; x64\\)\" -o data/raw/wiki_wc2026_squads.html \"https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_squads\")",
+      "Bash(.venv/Scripts/python.exe -c ' *)",
+      "Bash(PYTHONIOENCODING=utf-8 .venv/Scripts/python.exe -c ' *)",
+      "Bash(grep -oiE 'combinations?[^<>\"]{0,80}' data/raw/wiki_wc2026.html)",
+      "Bash(curl -sL -A \"Mozilla/5.0 \\(Windows NT 10.0; Win64; x64\\)\" -o data/raw/wiki_wc2026_knockout.html \"https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_knockout_stage\")",
+      "Bash(PYTHONIOENCODING=utf-8 .venv/Scripts/python.exe *)",
+      "Bash(start *)"
+    ]
+  }
+}
